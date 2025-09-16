@@ -1,0 +1,740 @@
+{
+	"info": {
+		"_postman_id": "c89e4b07-fbdd-4a50-a913-545bcb9871d3",
+		"name": "MARKET PLACE",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40311286",
+		"_collection_link": "https://martian-comet-559536.postman.co/workspace/My-Workspace~0a6068f1-4d81-47e7-8c36-74949eee21d6/collection/40311286-c89e4b07-fbdd-4a50-a913-545bcb9871d3?action=share&source=collection_link&creator=40311286"
+	},
+	"item": [
+		{
+			"name": "LOGIN",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if(pm.response.json().token){\r",
+							"    pm.collectionVariables.set(\"authToken\", pm.response.json().token);\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"provider\":\"google\",\r\n    \"providerId\":\"gz8tQbldwrRJhBzWTbNF3SNh0nc2\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/users/auth/oauth",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"auth",
+						"oauth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SIGNUP",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if(pm.response.json().token){\r",
+							"    pm.collectionVariables.set(\"authToken\", pm.response.json().token);\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"provider\":\"apple\",\r\n    \"providerId\":\"gz8tQbldwrRJhBzWTbNF3SNh0nc1\",\r\n    \"email\":\"roustoum1998lambor@gmail.aaa\",\r\n    \"firstName\":\"roustoum\", \r\n    \"lastName\":\"lamborghini\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/users/auth/oauth",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"auth",
+						"oauth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET LIKED PRODUCT",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/users/users/6890179aef1cc35991d6a56c/liked-products",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"users",
+						"6890179aef1cc35991d6a56c",
+						"liked-products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET IMAGES",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/uploads/0fed1aea-f7e5-4e38-90e9-85417f0e7aab.jpg",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"uploads",
+						"0fed1aea-f7e5-4e38-90e9-85417f0e7aab.jpg"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TOGGLE LIKE PRODUCT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"productId\":\"6899bf8d97c1f1eedffea215\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/users/users/6890179aef1cc35991d6a56c/like-product",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"users",
+						"6890179aef1cc35991d6a56c",
+						"like-product"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET ALL PRODUCTS",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/products",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET PRODUCT BY ID",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/products/68b350c22ededc8ded6d5758",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"68b350c22ededc8ded6d5758"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE PRODUCT BY ID",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/products/6899bf8d97c1f1eedffea215",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"6899bf8d97c1f1eedffea215"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ADD PRODUCT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "images",
+							"type": "file",
+							"src": [
+								"/C:/Users/ROUSTOUM/Downloads/Capture d’écran_25-8-2025_21358_www.chess.com.jpeg",
+								"/C:/Users/ROUSTOUM/Downloads/Capture d’écran_25-8-2025_213459_www.chess.com.jpeg",
+								"/C:/Users/ROUSTOUM/Downloads/Capture d’écran_25-8-2025_213451_www.chess.com.jpeg"
+							]
+						},
+						{
+							"key": "name",
+							"value": "test",
+							"type": "text"
+						},
+						{
+							"key": "description",
+							"value": "test",
+							"type": "text"
+						},
+						{
+							"key": "price",
+							"value": "19",
+							"type": "text"
+						},
+						{
+							"key": "characteristics",
+							"value": "{\"ram\": \"16GB\",\"rom\": \"512GB\",\"sim\": \"Dual SIM\",\"color\": \"Light Blue\"}",
+							"type": "text"
+						},
+						{
+							"key": "brand",
+							"value": "6890c89b915b0bf1163b377d",
+							"type": "text"
+						},
+						{
+							"key": "deliveryType",
+							"value": "free",
+							"type": "text"
+						},
+						{
+							"key": "location",
+							"value": "constantine",
+							"type": "text"
+						},
+						{
+							"key": "phoneNumber",
+							"value": "0540723880",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{url}}/api/products/products",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MODIFY PRODUCT",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "images",
+							"type": "file",
+							"src": [
+								"/C:/Users/ROUSTOUM/Downloads/Capture d’écran_25-8-2025_21358_www.chess.com.jpeg",
+								"/C:/Users/ROUSTOUM/Downloads/Capture d’écran_25-8-2025_213459_www.chess.com.jpeg",
+								"/C:/Users/ROUSTOUM/Downloads/Capture d’écran_25-8-2025_213451_www.chess.com.jpeg"
+							]
+						},
+						{
+							"key": "name",
+							"value": "test",
+							"type": "text"
+						},
+						{
+							"key": "description",
+							"value": "test",
+							"type": "text"
+						},
+						{
+							"key": "price",
+							"value": "198",
+							"type": "text"
+						},
+						{
+							"key": "characteristics",
+							"value": "{\"ram\": \"64GB\",\"rom\": \"512GB\",\"sim\": \"Dual SIM\",\"color\": \"Light Blue\"}",
+							"type": "text"
+						},
+						{
+							"key": "brand",
+							"value": "6890c89b915b0bf1163b377d",
+							"type": "text"
+						},
+						{
+							"key": "deliveryType",
+							"value": "free",
+							"type": "text"
+						},
+						{
+							"key": "location",
+							"value": "constantine",
+							"type": "text"
+						},
+						{
+							"key": "phoneNumber",
+							"value": "0540723880",
+							"type": "text"
+						},
+						{
+							"key": "imageIndexes",
+							"value": "[0,1,2]",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{url}}/api/products/products/68b48fe758b6db85dceab287",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"products",
+						"68b48fe758b6db85dceab287"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET COMMENTS",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/comments/6899bf8d97c1f1eedffea215",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"comments",
+						"6899bf8d97c1f1eedffea215"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET ALL MESSAGES",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/messages/",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"messages",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UPLOAD IMAGE MESSAGES",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "/C:/Users/ROUSTOUM/Downloads/user.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{url}}/api/messages/upload",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"messages",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SEARCH PHONE API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://versus.com/api/search/?q=iphone&lang=en&category=smartphones",
+					"protocol": "https",
+					"host": [
+						"versus",
+						"com"
+					],
+					"path": [
+						"api",
+						"search",
+						""
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "iphone"
+						},
+						{
+							"key": "lang",
+							"value": "en"
+						},
+						{
+							"key": "category",
+							"value": "smartphones"
+						},
+						{
+							"key": "",
+							"value": "",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SEARCH PHONE BACKEND",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/compare/search/iphone 16",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"compare",
+						"search",
+						"iphone 16"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "10",
+							"disabled": true
+						},
+						{
+							"key": "category",
+							"value": "smartphones",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "COMPARE PHONE API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://versus.com/api/store/eu1p/en/iphone-13-vs-sony-xperia-1-vii?ts=1756674075636&userId=&geo=DZ&type=json",
+					"protocol": "https",
+					"host": [
+						"versus",
+						"com"
+					],
+					"path": [
+						"api",
+						"store",
+						"eu1p",
+						"en",
+						"iphone-13-vs-sony-xperia-1-vii"
+					],
+					"query": [
+						{
+							"key": "ts",
+							"value": "1756674075636"
+						},
+						{
+							"key": "userId",
+							"value": ""
+						},
+						{
+							"key": "geo",
+							"value": "DZ"
+						},
+						{
+							"key": "type",
+							"value": "json"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "COMPARE PHONE BACKEND",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/compare/apple-iphone-16-pro-vs-sony-xperia-1-vii",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"compare",
+						"apple-iphone-16-pro-vs-sony-xperia-1-vii"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "APPROVE PRODUCT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/products/products/68b48fe758b6db85dceab287/approved",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"products",
+						"68b48fe758b6db85dceab287",
+						"approved"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "REJECT PRODUCT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/products/products/68b48fe758b6db85dceab287/reject",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"products",
+						"68b48fe758b6db85dceab287",
+						"reject"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET USER PRODUCTS",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/users/6890179aef1cc35991d6a56c/products",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"6890179aef1cc35991d6a56c",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UPDATE USER",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstName\": \"Zaki\",\r\n    \"lastName\": \"BOUCHEBTOUl\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/users/user",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"user"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "10",
+							"disabled": true
+						},
+						{
+							"key": "category",
+							"value": "smartphones",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
